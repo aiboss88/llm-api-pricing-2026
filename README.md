@@ -4,7 +4,24 @@
 
 [中文摘要](#zh) · [日本語の要点](#ja) · [Download the pricing JSON](./llm-api-pricing.json) · [DeepSeek API cost guide](https://www.aiboss88.com/en/news/deepseek-ecosystem-api-cost-guide-2026)
 
-**Interactive Calculator:** Try the free client-side [AiBoss LLM API Cost Calculator](https://www.aiboss88.com/en/calculators/llm-api-cost) (powered by this exact JSON file) or estimate hardware needs with our [Local LLM VRAM Calculator](https://www.aiboss88.com/en/calculators/local-llm-vram).
+**Three client-side calculators:** Price a token workload with the [LLM API Cost Calculator](https://www.aiboss88.com/en/calculators/llm-api-cost), estimate memory with the [Local LLM VRAM Calculator](https://www.aiboss88.com/en/calculators/local-llm-vram), or compare a monthly fee with the same workload in the [Subscription vs API Break-Even Calculator](https://www.aiboss88.com/en/calculators/subscription-vs-api).
+
+## Subscription vs API: where is the break-even point?
+
+Choose one of six subscription presets checked on **2026-12-26**, or enter a custom fee. The calculator pairs each preset with an example API route from the **2026-12-25** pricing snapshot. Change the route, turns per day, active days, token counts and cache hit rate to match your work.
+
+| Subscription | Monthly reference (USD) | Example API row ID |
+|---|---:|---|
+| ChatGPT Plus | 20.00 | `gpt-6-2-sol` |
+| ChatGPT Pro | 200.00 | `gpt-6-3-astra` |
+| Claude Pro | 20.00 | `claude-sonnet-5-6` |
+| Claude Max (5x) | 100.00 | `claude-opus-5-6` |
+| Google AI Pro | 19.99 | `gemini-neon` |
+| Cursor Pro | 20.00 | `claude-sonnet-5-6` |
+
+For example, at the Sonnet rate used below, a turn with 2,000 uncached input and 500 output tokens costs $0.009. A $20 monthly fee falls between **2,222 turns ($19.998)** and **2,223 turns ($20.007)**. The first whole turn at or above the fee is turn 2,223. This compares spending only: the plan may have usage limits, different features or regional prices. A subscription does not imply API credits or access to the example model.
+
+The separate `ai-subscriptions.json` on the site supplies plan presets. This repository's `llm-api-pricing.json` still contains only API rates. Source links marked “in JSON” go to the matching `officialPricingUrl` in the snapshot.
 
 ## Text rates
 
@@ -18,12 +35,12 @@ Standard on-demand rates unless the route says otherwise. Prices exclude taxes, 
 | DeepSeek-V4-Pro-0813 | Official Direct (Off-Peak) | 0.66 | 1.98 | 0.022 | — | 1,000,000 | [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/) |
 | DeepSeek-V4.1-Flash-1214 | Cloudflare Workers AI | 0.3 | 1.2 | 0.006 | — | 1,048,576 | [DeepSeek](https://developers.cloudflare.com/workers-ai/platform/pricing/) |
 | DeepSeek-V4.1-Flash-1214 | OpenRouter | 0.02 | 0.1 | 0.018 | — | 1,048,576 | [DeepSeek](https://openrouter.ai/api/v1/models) |
-| GPT-6.3 Astra | API Standard (short) | 8 | 40 | 0.4 | 50% | 1,050,000 | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.3-astra) |
-| GPT-6.2 Sol | API Standard (short) | 2 | 10 | 0.1 | 50% | 1,050,000 | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) |
-| Claude Opus 5.6 | Claude API | 4 | 20 | 0.2 | 50% | 1,000,000 | [Anthropic](https://www.anthropic.com/pricing) |
-| Claude Sonnet 5.6 | Claude API | 2 | 10 | 0.1 | 50% | 1,000,000 | [Anthropic](https://www.anthropic.com/pricing) |
-| Gemini Carbon | Gemini API Standard | 4 | 20 | 0.2 | 50% | 1,048,576 | [Google](https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon) |
-| Gemini Neon | Gemini API Standard | 3 | 15 | 0.15 | 50% | 1,048,576 | [Google](https://ai.google.dev/gemini-api/docs/models/gemini-4-neon) |
+| GPT-6.3 Astra | API Standard (short) | 8 | 40 | 0.4 | 50% | 1,050,000 | [OpenAI in JSON](https://github.com/aiboss88/llm-api-pricing-2026/blob/main/llm-api-pricing.json#L131) |
+| GPT-6.2 Sol | API Standard (short) | 2 | 10 | 0.1 | 50% | 1,050,000 | [OpenAI in JSON](https://github.com/aiboss88/llm-api-pricing-2026/blob/main/llm-api-pricing.json#L149) |
+| Claude Opus 5.6 | Claude API | 4 | 20 | 0.2 | 50% | 1,000,000 | [Anthropic in JSON](https://github.com/aiboss88/llm-api-pricing-2026/blob/main/llm-api-pricing.json#L167) |
+| Claude Sonnet 5.6 | Claude API | 2 | 10 | 0.1 | 50% | 1,000,000 | [Anthropic in JSON](https://github.com/aiboss88/llm-api-pricing-2026/blob/main/llm-api-pricing.json#L185) |
+| Gemini Carbon | Gemini API Standard | 4 | 20 | 0.2 | 50% | 1,048,576 | [Google in JSON](https://github.com/aiboss88/llm-api-pricing-2026/blob/main/llm-api-pricing.json#L203) |
+| Gemini Neon | Gemini API Standard | 3 | 15 | 0.15 | 50% | 1,048,576 | [Google in JSON](https://github.com/aiboss88/llm-api-pricing-2026/blob/main/llm-api-pricing.json#L221) |
 | qwen3.7-max | Model Studio International (Singapore) | 2.5 | 7.5 | 0.25 | — | 1,000,000 | [Alibaba](https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max) |
 | GLM-5.4 | Z.AI international | 1.4 | 4.4 | 0.26 | — | 1,000,000 | [Zhipu GLM](https://docs.z.ai/guides/overview/pricing) |
 | GLM-5.3 | Z.AI international | 1.4 | 4.4 | 0.26 | — | 1,000,000 | [Zhipu GLM](https://docs.z.ai/guides/overview/pricing) |
@@ -34,7 +51,7 @@ Standard on-demand rates unless the route says otherwise. Prices exclude taxes, 
 - **DeepSeek direct:** peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday except Chinese public holidays. Other times, including weekends and those holidays, use off-peak rates. Split usage by billing interval. deepseek-flash and deepseek-v4-pro are the direct model IDs. A schedule discount is not Batch.
 - **Cloudflare and OpenRouter:** Cloudflare lists per-token charges before allowances. OpenRouter's [model listing](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214) and public catalog are route snapshots, not a guaranteed provider quote. Its separate batch route does not imply a common discount for reads, input and output. Do not transfer the direct schedule to either platform.
 - **OpenAI:** use standard text prices through 272,000 input tokens. Above that, the entire request costs 2× for input and cache operations and 1.5× for output. The context window is not the price threshold. Exclude Fast and regional surcharges.
-- **Claude:** five-minute cache writes cost 1.25× base input on these rows. Reads cost 0.05×. A one-hour write costs more; check the [API table](https://platform.claude.com/docs/en/about-claude/pricing) before changing retention.
+- **Claude:** five-minute cache writes cost 1.25× base input on these rows. Reads cost 0.05×. A one-hour write costs more; check the API pricing table for your region before changing retention.
 - **Gemini:** the paid, standard tier includes thinking tokens in billed output. These two models support implicit caching only. The window covers input and output together; output also has a separate ceiling. Google has announced a change to caching charges for January 2027. Recheck before projecting across that date.
 - **Qwen:** Singapore International only. Explicit cache reads, automatic hits and cache creation have different [rates](https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max). No regional mixing. **GLM:** the international USD schedule applies; a storage promotion does not waive read charges.
 
@@ -44,7 +61,7 @@ For 1,000 calls with 2,000 input and 500 output tokens each, total input is **2M
 
 **Prompt caching.** Start with an empty five-minute cache. Each call has the same eligible 1,600-token prefix and a new 400-token suffix. Suppose one write and 999 hits are actually billed, with no expiry in between. The write costs 0.0016 × $2.50; the reads cost 1.5984 × $0.10. Add 0.4 × $2 for uncached suffixes and 0.5 × $10 for output. Total **$5.96384**, saving **$3.03616 (33.74%)**. Check the usage counters: repeated words alone do not prove a hit.
 
-**Batch.** If the same work can run asynchronously on the [eligible Claude Batch rate](https://platform.claude.com/docs/en/about-claude/pricing), use no caching in this comparison. Input costs 2 × $1 and output costs 0.5 × $5. Total **$4.50**, saving **$4.50 (50%)**. These are alternatives, not cumulative discounts.
+**Batch.** If the same work can run asynchronously on the eligible Claude Batch rate in the Sonnet row, use no caching in this comparison. Input costs 2 × $1 and output costs 0.5 × $5. Total **$4.50**, saving **$4.50 (50%)**. These are alternatives, not cumulative discounts.
 
 ## Read the file
 
@@ -67,6 +84,10 @@ For uncached input U, cache reads H and output O in tokens, use `(U × inputPer1
 
 按每百万文本令牌的美元价比较。先选渠道和计费时段，再区分普通输入、缓存读取和输出。空值不是免费；缓存写入另算。上例中，同一批请求原价 9 美元，使用缓存约 5.96 美元，独立使用批处理为 4.50 美元。两种方案不能直接叠加。
 
+[订阅与 API 成本临界点计算器](https://www.aiboss88.com/calculators/subscription-vs-api)可选六档月费或输入自定义金额。费用相近不代表功能和用量上限相同，订阅费也不等于 API 余额。
+
 ## ja
 
 テキスト100万トークン当たりの米ドル単価です。利用する経路と時間帯を選び、通常の入力、キャッシュの読み出し、出力を分けて計算します。上の例では通常料金が9ドル、キャッシュを使うと約5.96ドル、バッチだけなら4.50ドルです。未確認の値は無料を意味しません。
+
+[月額プランと API の損益分岐点を計算する](https://www.aiboss88.com/ja/calculators/subscription-vs-api)。6 種類のプランから選ぶか、月額を直接入力できます。金額が同じでも利用枠や機能は異なります。月額料金がそのまま API の利用料に充当されるわけではありません。
