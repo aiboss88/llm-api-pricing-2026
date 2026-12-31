@@ -1,0 +1,427 @@
+{
+  "schema": "aiboss88-llm-api-pricing/v1",
+  "verifiedAt": "2026-12-29",
+  "currency": "USD",
+  "unit": "per_1m_tokens",
+  "disclaimer": {
+    "zh": "每百万文本令牌的美元公开价，不是账单。按渠道、时段和区间分别计算。空值表示不能确认可直接套用的价格或折扣，不等于免费。另查缓存写入、存储、工具和税费。",
+    "en": "Public USD rates per million text tokens, not a quote. Match route, time and tier. Null means no verified applicable rate, never free. Add cache writes, storage, tools and taxes separately.",
+    "ja": "テキスト100万トークン当たりの米ドル単価です。経路、時間帯、料金区分ごとに計算してください。未確認の値は無料を意味しません。保存料や税金などは別です。"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1214-direct-peak",
+      "provider": "DeepSeek",
+      "channel": "Official Direct (Peak)",
+      "modelName": "DeepSeek-V4.1-Flash-1214",
+      "inputPer1M": 0.3,
+      "outputPer1M": 1.2,
+      "cachedInputPer1M": 0.006,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "notes": {
+        "zh": "deepseek-flash。周一至周五 UTC 01:00–04:00、06:00–10:00，中国法定节假日除外。",
+        "en": "deepseek-flash. Mon–Fri 01:00–04:00 and 06:00–10:00 UTC, except Chinese public holidays.",
+        "ja": "deepseek-flash。平日の UTC 01:00-04:00 と 06:00-10:00。中国の祝日を除きます。"
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214-direct-offpeak",
+      "provider": "DeepSeek",
+      "channel": "Official Direct (Off-Peak)",
+      "modelName": "DeepSeek-V4.1-Flash-1214",
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
+      "cachedInputPer1M": 0.003,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "notes": {
+        "zh": "deepseek-flash。高峰时段以外，含周末与中国法定节假日。",
+        "en": "deepseek-flash. Outside the two peak intervals, including weekends and Chinese public holidays.",
+        "ja": "deepseek-flash。通常の混雑時間帯を除く時間と、週末および中国の祝日が対象です。"
+      }
+    },
+    {
+      "id": "deepseek-v4-pro-0813-direct-peak",
+      "provider": "DeepSeek",
+      "channel": "Official Direct (Peak)",
+      "modelName": "DeepSeek-V4-Pro-0813",
+      "inputPer1M": 1.32,
+      "outputPer1M": 3.96,
+      "cachedInputPer1M": 0.044,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "notes": {
+        "zh": "deepseek-v4-pro。周一至周五 UTC 01:00–04:00、06:00–10:00，中国法定节假日除外。",
+        "en": "deepseek-v4-pro. Mon–Fri 01:00–04:00 and 06:00–10:00 UTC, except Chinese public holidays.",
+        "ja": "deepseek-v4-pro。平日の UTC 01:00-04:00 と 06:00-10:00。中国の祝日を除きます。"
+      }
+    },
+    {
+      "id": "deepseek-v4-pro-0813-direct-offpeak",
+      "provider": "DeepSeek",
+      "channel": "Official Direct (Off-Peak)",
+      "modelName": "DeepSeek-V4-Pro-0813",
+      "inputPer1M": 0.66,
+      "outputPer1M": 1.98,
+      "cachedInputPer1M": 0.022,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "notes": {
+        "zh": "deepseek-v4-pro。高峰时段以外，含周末与中国法定节假日。",
+        "en": "deepseek-v4-pro. Outside the two peak intervals, including weekends and Chinese public holidays.",
+        "ja": "deepseek-v4-pro。通常の混雑時間帯を除く時間と、週末および中国の祝日が対象です。"
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214-cf",
+      "provider": "DeepSeek",
+      "channel": "Cloudflare Workers AI",
+      "modelName": "DeepSeek-V4.1-Flash-1214",
+      "inputPer1M": 0.3,
+      "outputPer1M": 1.2,
+      "cachedInputPer1M": 0.006,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1048576,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "notes": {
+        "zh": "按 Workers AI 标价，不扣免费额度。",
+        "en": "Workers AI list rates before allowances.",
+        "ja": "無料枠を差し引く前の単価です。"
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214-or",
+      "provider": "DeepSeek",
+      "channel": "OpenRouter",
+      "modelName": "DeepSeek-V4.1-Flash-1214",
+      "inputPer1M": 0.02,
+      "outputPer1M": 0.1,
+      "cachedInputPer1M": 0.018,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1048576,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://openrouter.ai/api/v1/models",
+      "notes": {
+        "zh": "deepseek/deepseek-v4.1-flash-1214。普通路由快照，不含平台费；批量为独立路由。",
+        "en": "deepseek/deepseek-v4.1-flash-1214. Standard route snapshot before fees. Batch is a separate route.",
+        "ja": "deepseek/deepseek-v4.1-flash-1214。通常経路の表示価格です。手数料は別で、バッチ用の経路とは異なります。"
+      }
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "provider": "OpenAI",
+      "channel": "API Standard (short)",
+      "modelName": "GPT-6.3 Astra",
+      "inputPer1M": 8,
+      "outputPer1M": 40,
+      "cachedInputPer1M": 0.4,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1050000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "notes": {
+        "zh": "标准文本价，输入不超过 272000 个令牌。超过时整单按长上下文计费。",
+        "en": "Standard text, up to 272,000 input tokens. Longer prompts reprice the entire request.",
+        "ja": "通常のテキスト料金です。入力が272000トークンを超えると全体に長文料金がかかります。"
+      }
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "provider": "OpenAI",
+      "channel": "API Standard (short)",
+      "modelName": "GPT-6.2 Sol",
+      "inputPer1M": 2,
+      "outputPer1M": 10,
+      "cachedInputPer1M": 0.1,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1050000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "notes": {
+        "zh": "标准文本价，输入不超过 272000 个令牌。超过时整单按长上下文计费。",
+        "en": "Standard text, up to 272,000 input tokens. Longer prompts reprice the entire request.",
+        "ja": "通常のテキスト料金です。入力が272000トークンを超えると全体に長文料金がかかります。"
+      }
+    },
+    {
+      "id": "claude-opus-5-6",
+      "provider": "Anthropic",
+      "channel": "Claude API",
+      "modelName": "Claude Opus 5.6",
+      "inputPer1M": 4,
+      "outputPer1M": 20,
+      "cachedInputPer1M": 0.2,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://www.anthropic.com/pricing",
+      "notes": {
+        "zh": "缓存列仅为读取价，写入与地区附加费另计。",
+        "en": "Reads only. Add cache writes and any regional premium separately.",
+        "ja": "表は読み出しの単価です。書き込み料金や地域別の追加料金は別です。"
+      }
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "provider": "Anthropic",
+      "channel": "Claude API",
+      "modelName": "Claude Sonnet 5.6",
+      "inputPer1M": 2,
+      "outputPer1M": 10,
+      "cachedInputPer1M": 0.1,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://www.anthropic.com/pricing",
+      "notes": {
+        "zh": "缓存列仅为读取价，写入与地区附加费另计。",
+        "en": "Reads only. Add cache writes and any regional premium separately.",
+        "ja": "表は読み出しの単価です。書き込み料金や地域別の追加料金は別です。"
+      }
+    },
+    {
+      "id": "gemini-carbon",
+      "provider": "Google",
+      "channel": "Gemini API Standard",
+      "modelName": "Gemini Carbon",
+      "inputPer1M": 4,
+      "outputPer1M": 20,
+      "cachedInputPer1M": 0.2,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1048576,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+      "notes": {
+        "zh": "标准付费档。输出含思考令牌。仅隐式缓存，命中不保证。",
+        "en": "Standard paid tier. The window includes both input and output. Output includes thinking. Implicit caching only; hits are not guaranteed.",
+        "ja": "標準の有料枠です。思考分も出力に含みます。自動キャッシュのみで、毎回の適用は保証されません。"
+      }
+    },
+    {
+      "id": "gemini-neon",
+      "provider": "Google",
+      "channel": "Gemini API Standard",
+      "modelName": "Gemini Neon",
+      "inputPer1M": 3,
+      "outputPer1M": 15,
+      "cachedInputPer1M": 0.15,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1048576,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
+      "notes": {
+        "zh": "标准付费档。输出含思考令牌。仅隐式缓存，命中不保证。",
+        "en": "Standard paid tier. The window includes both input and output. Output includes thinking. Implicit caching only; hits are not guaranteed.",
+        "ja": "標準の有料枠です。思考分も出力に含みます。自動キャッシュのみで、毎回の適用は保証されません。"
+      }
+    },
+    {
+      "id": "qwen3-7-max-intl",
+      "provider": "Alibaba",
+      "channel": "Model Studio International (Singapore)",
+      "modelName": "qwen3.7-max",
+      "inputPer1M": 2.5,
+      "outputPer1M": 7.5,
+      "cachedInputPer1M": 0.25,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max",
+      "notes": {
+        "zh": "新加坡国际档。显式读取 0.25，写入 3.125，隐式命中 0.50。未套用其他区域折扣。",
+        "en": "Singapore International. Explicit read 0.25, write 3.125, implicit hit 0.50. No other region's discount applied.",
+        "ja": "シンガポールの国際料金です。明示的な読み出しは0.25、作成は3.125、自動のヒットは0.50です。"
+      }
+    },
+    {
+      "id": "glm-5-4",
+      "provider": "Zhipu GLM",
+      "channel": "Z.AI international",
+      "modelName": "GLM-5.4",
+      "inputPer1M": 1.4,
+      "outputPer1M": 4.4,
+      "cachedInputPer1M": 0.26,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://docs.z.ai/guides/overview/pricing",
+      "notes": {
+        "zh": "美元文本价。缓存存储限时免费不等于缓存读取免费。",
+        "en": "USD text rates. Temporary free storage does not make cache reads free.",
+        "ja": "米ドル建てです。保存料の期間限定特典とは別に、読み出しには料金がかかります。"
+      }
+    },
+    {
+      "id": "glm-5-3",
+      "provider": "Zhipu GLM",
+      "channel": "Z.AI international",
+      "modelName": "GLM-5.3",
+      "inputPer1M": 1.4,
+      "outputPer1M": 4.4,
+      "cachedInputPer1M": 0.26,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://docs.z.ai/guides/overview/pricing",
+      "notes": {
+        "zh": "美元文本价。缓存存储限时免费不等于缓存读取免费。",
+        "en": "USD text rates. Temporary free storage does not make cache reads free.",
+        "ja": "米ドル建てです。保存料の期間限定特典とは別に、読み出しには料金がかかります。"
+      }
+    },
+    {
+      "id": "glm-5-3-flash",
+      "provider": "Zhipu GLM",
+      "channel": "Z.AI international",
+      "modelName": "GLM-5.3-Flash",
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.5,
+      "cachedInputPer1M": 0.03,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://docs.z.ai/guides/overview/pricing",
+      "notes": {
+        "zh": "美元文本价。缓存存储限时免费不等于缓存读取免费。",
+        "en": "USD text rates. Temporary free storage does not make cache reads free.",
+        "ja": "米ドル建てです。保存料の期間限定特典とは別に、読み出しには料金がかかります。"
+      }
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "provider": "OpenAI",
+      "channel": "API Standard (short)",
+      "modelName": "GPT-6.1 Terra",
+      "inputPer1M": 1,
+      "outputPer1M": 5,
+      "cachedInputPer1M": 0.05,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1050000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "notes": {
+        "zh": "标准文本。输入超过 272000 时整单输入、缓存读取和输出各为 2、0.10、7.50；写入另计。",
+        "en": "Standard text through 272K input tokens. Above this, the entire request costs 2/0.10/7.50 for input/cache reads/output. Writes extra.",
+        "ja": "入力が272000トークンを超えると、全体の入力、読み出し、出力はそれぞれ2、0.10、7.50です。作成は別です。"
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "provider": "Anthropic",
+      "channel": "Claude API",
+      "modelName": "Claude Fable 5.2",
+      "inputPer1M": 8,
+      "outputPer1M": 40,
+      "cachedInputPer1M": 0.2,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "notes": {
+        "zh": "仅缓存读取；写入 5 分钟 10、1 小时 16。按标准档估算，访问资格另核。",
+        "en": "Standard rates. Cache reads only; 5-minute and 1-hour writes cost 10 and 16. Check access separately.",
+        "ja": "通常料金です。読み出しのみを表示し、作成は5分で10、1時間で16です。利用の可否は別にご確認ください。"
+      }
+    },
+    {
+      "id": "gemini-helium",
+      "provider": "Google",
+      "channel": "Gemini API Standard",
+      "modelName": "Gemini Helium",
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "cachedInputPer1M": 0.075,
+      "batchDiscountPct": 50,
+      "contextWindowTokens": 1048576,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+      "notes": {
+        "zh": "标准付费档。输出含思考令牌。仅隐式缓存，命中不保证。",
+        "en": "Standard paid tier. The window includes both input and output. Output includes thinking. Implicit caching only; hits are not guaranteed.",
+        "ja": "標準の有料枠です。思考分も出力に含みます。自動キャッシュのみで、毎回の適用は保証されません。"
+      }
+    },
+    {
+      "id": "qwen3-8-max-intl",
+      "provider": "Alibaba",
+      "channel": "Model Studio International (Singapore)",
+      "modelName": "qwen3.8-max",
+      "inputPer1M": 2,
+      "outputPer1M": 6,
+      "cachedInputPer1M": 0.17,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-max",
+      "notes": {
+        "zh": "新加坡国际区。显式缓存读取 0.17、创建 2.50，隐式命中 0.25。另有离线批量任务可享 50% 折扣，单条请求的上下文上限为 256K。当前计算器未检查此上限，因此不自动打折。请勿与缓存优惠叠加。",
+        "en": "Singapore (International). Explicit cache read 0.17, write 2.50; implicit hit 0.25. Eligible offline batch jobs get 50% off, with a 256K context limit per request. The calculator does not enforce this limit, so it does not apply the discount automatically. Do not combine it with cache discounts.",
+        "ja": "シンガポールの国際料金です。明示的なキャッシュの読み出しは0.17、作成は2.50、自動のヒットは0.25です。対象のオフライン一括処理は50%引きですが、1件あたりの上限は256Kトークンです。この計算機では上限を確認できないため、割引を自動で適用しません。キャッシュ割引との併用は避けてください。"
+      }
+    },
+    {
+      "id": "qwen4-max-intl",
+      "provider": "Alibaba",
+      "channel": "Model Studio International (Singapore)",
+      "modelName": "qwen4-max",
+      "inputPer1M": 1.5,
+      "outputPer1M": 4.5,
+      "cachedInputPer1M": null,
+      "batchDiscountPct": null,
+      "contextWindowTokens": 1000000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+      "notes": {
+        "zh": "新加坡国际档。显式命中价是例外，公开资料不足，未计缓存折扣。未套用其他地区批量价。",
+        "en": "Singapore International. Explicit cache rates are exceptions. No unverified cache or local batch discount is applied.",
+        "ja": "シンガポールの国際料金です。明示的な読み出しの単価は例外のため、確認できない割引は含めません。他の地域の料金は対象外です。"
+      }
+    },
+    {
+      "id": "grok-4-7-short",
+      "provider": "xAI",
+      "channel": "Global API (short, under 200K)",
+      "modelName": "Grok 4.7",
+      "inputPer1M": 2,
+      "outputPer1M": 6,
+      "cachedInputPer1M": 0.5,
+      "batchDiscountPct": 20,
+      "contextWindowTokens": 500000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://docs.grok.com/developers/pricing",
+      "notes": {
+        "zh": "全球标准档，提示词少于 200000；刚好 200000 请选长档。美国区域另加 10%。",
+        "en": "Global standard, below 200,000 prompt tokens. Choose long at exactly 200,000. US routing adds 10%.",
+        "ja": "入力が200000トークン未満の料金です。ちょうど200000なら長文料金です。米国向けの経路は10%増しです。"
+      }
+    },
+    {
+      "id": "grok-4-7-long",
+      "provider": "xAI",
+      "channel": "Global API (long, 200K+)",
+      "modelName": "Grok 4.7",
+      "inputPer1M": 4,
+      "outputPer1M": 12,
+      "cachedInputPer1M": 1,
+      "batchDiscountPct": 20,
+      "contextWindowTokens": 500000,
+      "verifiedAt": "2026-12-29",
+      "officialPricingUrl": "https://docs.grok.com/developers/pricing",
+      "notes": {
+        "zh": "全球标准档，提示词达到 200000 时全单按长档计。美国区域另加 10%。",
+        "en": "Global standard. At or above 200,000 prompt tokens, long rates apply to the entire request. US routing adds 10%.",
+        "ja": "入力が200000トークン以上なら全体が長文料金です。米国向けの経路は10%増しです。"
+      }
+    }
+  ]
+}
